@@ -1,6 +1,6 @@
 // ============ API SETTINGS ============
 // Local testing:
-const API = "http://localhost:5000/api";
+const API = "https://shopease-backend-t135.onrender.com/api";
 // After deploying backend (Render etc.), change to:
 // const API = "https://your-backend-name.onrender.com/api";
 
