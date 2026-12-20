@@ -29,6 +29,14 @@ CREATE TABLE IF NOT EXISTS products (
   image TEXT,
   description TEXT
 );
+CREATE TABLE IF NOT EXISTS cart_items (
+  user_id INTEGER NOT NULL,
+  product_id INTEGER NOT NULL,
+  quantity INTEGER NOT NULL,
+  PRIMARY KEY (user_id, product_id),
+  FOREIGN KEY (user_id) REFERENCES users(id),
+  FOREIGN KEY (product_id) REFERENCES products(id)
+);
 CREATE TABLE IF NOT EXISTS orders (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   order_id TEXT UNIQUE NOT NULL,
@@ -132,6 +140,32 @@ app.post("/api/login", (req, res) => {
   res.json({ token, user: { name: user.name, email: user.email } });
 });
 
+// ---------- CART ROUTES (saved per user) ----------
+app.get("/api/cart", auth, (req, res) => {
+  const rows = db.prepare("SELECT product_id AS id, quantity FROM cart_items WHERE user_id = ?")
+    .all(req.user.id);
+  res.json(rows);
+});
+
+app.put("/api/cart", auth, (req, res) => {
+  const items = Array.isArray(req.body.items) ? req.body.items : [];
+  const getProduct = db.prepare("SELECT id FROM products WHERE id = ?");
+
+  const save = db.transaction(() => {
+    db.prepare("DELETE FROM cart_items WHERE user_id = ?").run(req.user.id);
+    const insert = db.prepare(
+      "INSERT INTO cart_items (user_id, product_id, quantity) VALUES (?,?,?)"
+    );
+    for (const item of items) {
+      const qty = parseInt(item.quantity, 10);
+      if (getProduct.get(item.id) && qty > 0) insert.run(req.user.id, item.id, qty);
+    }
+  });
+  save();
+
+  res.json({ message: "Cart saved" });
+});
+
 // ---------- ORDER ROUTES ----------
 app.post("/api/orders", auth, (req, res) => {
   const { customer, phone, address, payment, items } = req.body;
@@ -170,6 +204,7 @@ app.post("/api/orders", auth, (req, res) => {
       "INSERT INTO order_items (order_id, product_id, name, price, quantity) VALUES (?,?,?,?,?)"
     );
     lines.forEach(l => insertItem.run(orderId, l.product.id, l.product.name, l.product.price, l.qty));
+    db.prepare("DELETE FROM cart_items WHERE user_id = ?").run(req.user.id);
   });
   placeOrder();
 

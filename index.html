@@ -59,7 +59,7 @@
 
 <!-- BENEFITS -->
 <div class="benefits">
-    <div>🚚 Free Delivery</div>
+    <div>🚚 Free Delivery above ₹2000</div>
     <div>🔒 Secure Shopping</div>
     <div>⭐ Quality Products</div>
     <div>📦 Easy Orders</div>
@@ -69,8 +69,7 @@
 <section id="products">
     <h2>Explore Our Products</h2>
 
-    <input type="text" id="search-input"
-           placeholder="Search products...">
+    <input type="text" id="search-input" placeholder="Search products...">
 
     <div class="filters">
         <select id="category-filter">
@@ -89,8 +88,6 @@
     </div>
 
     <div class="product-container" id="product-list"></div>
-
-    <div id="product-details"></div>
 </section>
 
 <!-- WISHLIST -->
@@ -121,44 +118,34 @@
 
         <h3>Delivery Details</h3>
 
-        <input type="text" id="customer-name"
-               placeholder="Full Name" required>
+        <input type="text" id="customer-name" placeholder="Full Name" required>
 
-        <input type="tel" id="customer-phone"
-               placeholder="Phone Number"
+        <input type="tel" id="customer-phone" placeholder="Phone Number"
                pattern="[0-9]{10}" required>
 
-        <textarea id="customer-address"
-                  placeholder="Complete Delivery Address"
-                  required></textarea>
+        <textarea id="customer-address" placeholder="Complete Delivery Address" required></textarea>
 
-        <input type="text" id="customer-city"
-               placeholder="City" required>
+        <input type="text" id="customer-city" placeholder="City" required>
 
-        <input type="text" id="customer-pincode"
-               placeholder="PIN Code"
+        <input type="text" id="customer-pincode" placeholder="PIN Code"
                pattern="[0-9]{6}" required>
 
         <h3>Payment Method</h3>
 
         <label>
-            <input type="radio" name="payment"
-                   value="Cash on Delivery" checked>
+            <input type="radio" name="payment" value="Cash on Delivery" checked>
             Cash on Delivery
         </label>
 
         <label>
-            <input type="radio" name="payment"
-                   value="UPI (Demo)">
+            <input type="radio" name="payment" value="UPI (Demo)">
             UPI (Demo)
         </label>
 
         <div id="checkout-summary"></div>
 
         <button type="submit">Confirm Order</button>
-        <button type="button" onclick="closeCheckout()">
-            Back to Cart
-        </button>
+        <button type="button" onclick="closeCheckout()">Back to Cart</button>
 
     </form>
 </section>
